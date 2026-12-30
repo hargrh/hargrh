@@ -125,6 +125,7 @@ def txt(face, s, x, y, size, fill, ls=0.0, anchor="start", op=None):
 
 
 def svg(name, w, h, body, label):
+    label = label.replace("&", "&amp;").replace("<", "&lt;").replace('"', "&quot;")
     doc = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" '
            f'role="img" aria-label="{label}"><title>{label}</title>{body}</svg>')
     with open(os.path.join(OUT, name), "w", encoding="utf-8", newline="\n") as f:
