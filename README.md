@@ -6,7 +6,7 @@
 <a href="resume/Harry-Hargreaves-Resume.pdf"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-resume-dark.svg"><img src="assets/btn-resume-light.svg" alt="Harry's resume (PDF)" height="46"></picture></a>
 </p>
 
-<p><picture><source media="(prefers-color-scheme: dark)" srcset="assets/head-projects-dark.svg"><img src="assets/head-projects-light.svg" alt="Projects" width="100%"></picture></p>
+<p><picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/head-projects-narrow-dark.svg"><source media="(max-width: 600px)" srcset="assets/head-projects-narrow-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/head-projects-dark.svg"><img src="assets/head-projects-light.svg" alt="Projects" width="100%"></picture></p>
 
 <p>
 <a href="https://github.com/hargrh/grover-3sat"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-grover-dark.svg"><img src="assets/card-grover-light.svg" alt="Grover 3-SAT. A logic-puzzle solver in Qiskit, run on a real IBM quantum computer." width="418"></picture></a>
@@ -26,7 +26,7 @@
 <summary>More projects and more about me</summary>
 <br>
 
-<p><picture><source media="(prefers-color-scheme: dark)" srcset="assets/head-more-dark.svg"><img src="assets/head-more-light.svg" alt="More projects" width="100%"></picture></p>
+<p><picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/head-more-narrow-dark.svg"><source media="(max-width: 600px)" srcset="assets/head-more-narrow-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/head-more-dark.svg"><img src="assets/head-more-light.svg" alt="More projects" width="100%"></picture></p>
 <p>
 <a href="https://github.com/hargrh/quantum-mrs"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-mrs-dark.svg"><img src="assets/card-mrs-light.svg" alt="MRS simulation. A personal exploration, simulation only." width="418"></picture></a>
 <a href="https://github.com/hargrh/quantum-lens-drug-reactions"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-drug-dark.svg"><img src="assets/card-drug-light.svg" alt="Drug reactions. A free-time exploration of VQE on small molecules, simulator only." width="418"></picture></a>
@@ -35,7 +35,7 @@
 <a href="https://github.com/hargrh/fresh-n-clean"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-fresh-dark.svg"><img src="assets/card-fresh-light.svg" alt="Fresh 'n Clean. A laundry pickup and delivery web app, team of six." width="418"></picture></a>
 </p>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/path-dark.svg"><img src="assets/path-light.svg" alt="Timeline: RPI, B.S. Information Technology and Web Science, class of 2027. Quantum research at RPI, 2025. HackRPI, 1st place Sustainability. Regeneron co-op, January to August 2026. Next: full-time, May 2027." width="100%"></picture>
+<picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/path-narrow-dark.svg"><source media="(max-width: 600px)" srcset="assets/path-narrow-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/path-dark.svg"><img src="assets/path-light.svg" alt="Timeline: RPI, B.S. Information Technology and Web Science, class of 2027. Quantum research at RPI, 2025. HackRPI, 1st place Sustainability. Regeneron co-op, January to August 2026. Next: full-time, May 2027." width="100%"></picture>
 
 </details>
 

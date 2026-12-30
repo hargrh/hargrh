@@ -242,6 +242,36 @@ def heading(mode, t, slug, left, right):
     return svg(f"head-{slug}-{mode}.svg", W, H, b, left.title())
 
 
+def heading_narrow(mode, t, slug, left, right):
+    W, H = 400, 52
+    ink = t["page_ink"]
+    b = txt(MED, left, 2, 20, 13.5, ink, ls=1.8)
+    lw = MED.width(left, 13.5, 1.8)
+    b += f'<path d="M{lw+16:.0f} 16H{W-2}" stroke="{ink}" stroke-opacity=".45" stroke-dasharray="3 5"/>'
+    b += txt(REG, right, 2, 42, 13, ink, op=".8")
+    return svg(f"head-{slug}-narrow-{mode}.svg", W, H, b, left.title())
+
+
+def timeline_narrow(mode, t):
+    """The timeline top to bottom, for phones."""
+    W, x, step, top = 400, 46, 58, 44
+    H = top + step * (len(TIMELINE) - 1) + 46
+    ink = t["ink"]
+    b = sheet(t, W, H, "tn" + mode)
+    ys = [top + step * i for i in range(len(TIMELINE))]
+    b += (f'<path d="M{x} {ys[0]}V{ys[-2]}" stroke="{ink}" stroke-width="1.6"/>'
+          f'<path d="M{x} {ys[-2]}V{ys[-1]}" stroke="{ink}" stroke-width="1.6" stroke-dasharray="4 6"/>')
+    for i, (y, (a, c)) in enumerate(zip(ys, TIMELINE)):
+        last = i == len(ys) - 1
+        b += (f'<circle cx="{x}" cy="{y}" r="7" fill="{t["bg"]}" stroke="{t["accent"] if last else ink}" stroke-width="2"'
+              + (' stroke-dasharray="3 3"' if last else "") + "/>")
+        if not last:
+            b += f'<circle cx="{x}" cy="{y}" r="2.5" fill="{t["accent"]}"/>'
+        b += txt(BOLD, a, x + 26, y - 2, 17, t["accent"] if last else ink)
+        b += txt(REG, c, x + 26, y + 17, 13, ink, op=".85")
+    return svg(f"path-narrow-{mode}.svg", W, H, b, "Timeline: " + "; ".join(f"{a}, {c}" for a, c in TIMELINE))
+
+
 def frame(t, W, H, i, field, pid):
     """Card background, border, FIG label and field chip."""
     ink = t["ink"]
@@ -336,6 +366,9 @@ for mode, t in THEMES.items():
         made.append(button(mode, t, label))
     made.append(heading(mode, t, "projects", "SHEET 02 · PROJECTS", "select a card to open the project"))
     made.append(heading(mode, t, "more", "SHEET 03 · MORE PROJECTS", "explorations, team work, design"))
+    made.append(heading_narrow(mode, t, "projects", "SHEET 02 · PROJECTS", "select a card to open the project"))
+    made.append(heading_narrow(mode, t, "more", "SHEET 03 · MORE PROJECTS", "explorations, team work, design"))
+    made.append(timeline_narrow(mode, t))
     for i, p in enumerate(PROJECTS, 1):
         made.append(card(mode, t, i, p) if p["main"] else small(mode, t, i, p))
     made.append(strip(mode, t, "learning", "LEARNING NOW", LEARNING_NOW, True))

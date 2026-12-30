@@ -44,11 +44,12 @@ def pic(name, alt, attrs):
             f'<img src="assets/{name}-light.svg" alt="{alt}" {attrs}></picture>')
 
 
-def pic_banner(alt):
-    return ('<picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/banner-narrow-dark.svg">'
-            '<source media="(max-width: 600px)" srcset="assets/banner-narrow-light.svg">'
-            '<source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">'
-            f'<img src="assets/banner-light.svg" alt="{alt}" width="100%"></picture>')
+def pic_n(name, alt):
+    """A full-width image that has a phone-shaped twin (name-narrow-*.svg) for screens up to 600px."""
+    return (f'<picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/{name}-narrow-dark.svg">'
+            f'<source media="(max-width: 600px)" srcset="assets/{name}-narrow-light.svg">'
+            f'<source media="(prefers-color-scheme: dark)" srcset="assets/{name}-dark.svg">'
+            f'<img src="assets/{name}-light.svg" alt="{alt}" width="100%"></picture>')
 
 
 def link(href, inner):
@@ -56,13 +57,13 @@ def link(href, inner):
 
 
 parts = []
-parts.append("<p>" + pic_banner("Harry Hargreaves. Curious, capable, driven. RPI class of 2027, seeking full-time roles from May 2027.") + "</p>")
+parts.append("<p>" + pic_n("banner", "Harry Hargreaves. Curious, capable, driven. RPI class of 2027, seeking full-time roles from May 2027.") + "</p>")
 parts.append('<p align="center">\n' + "\n".join([
     link(f"mailto:{EMAIL}", pic("btn-email", "Email Harry", 'height="46"')),
     link(LINKEDIN, pic("btn-linkedin", "Harry on LinkedIn", 'height="46"')),
     link(RESUME, pic("btn-resume", "Harry's resume (PDF)", 'height="46"')),
 ]) + "\n</p>")
-parts.append("<p>" + pic("head-projects", "Projects", 'width="100%"') + "</p>")
+parts.append("<p>" + pic_n("head-projects", "Projects") + "</p>")
 rows = [link(f"https://github.com/{USER}/{repo}", pic(f"card-{slug}", alt, 'width="418"'))
         for slug, repo, alt, _, _, main in PROJECTS if main]
 more = [link(f"https://github.com/{USER}/{repo}", pic(f"card-{slug}", alt, 'width="418"'))
@@ -71,9 +72,9 @@ parts.append("<p>\n" + "\n".join(rows) + "\n</p>")
 parts.append("<p>\n" + pic("learning", "Learning now: IBM Qiskit developer certification", 'width="418"') + "\n"
              + pic("looking", "Looking for: full-time roles from May 2027", 'width="418"') + "\n</p>")
 parts.append("<details>\n<summary>More projects and more about me</summary>\n<br>\n\n"
-             + "<p>" + pic("head-more", "More projects", 'width="100%"') + "</p>\n"
+             + "<p>" + pic_n("head-more", "More projects") + "</p>\n"
              + "<p>\n" + "\n".join(more) + "\n</p>\n\n"
-             + pic("path", "Timeline: RPI, B.S. Information Technology and Web Science, class of 2027. Quantum research at RPI, 2025. HackRPI, 1st place Sustainability. Regeneron co-op, January to August 2026. Next: full-time, May 2027.", 'width="100%"')
+             + pic_n("path", "Timeline: RPI, B.S. Information Technology and Web Science, class of 2027. Quantum research at RPI, 2025. HackRPI, 1st place Sustainability. Regeneron co-op, January to August 2026. Next: full-time, May 2027.")
              + "\n\n</details>")
 
 # ---- the same content as real text, for screen readers, search engines and AI tools that cannot read images
