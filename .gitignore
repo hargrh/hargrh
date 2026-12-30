@@ -1,0 +1,8 @@
+# local working files, never published
+preview/
+projects/
+tools/stage_repos.py
+tools/project_page.py
+tools/__pycache__/
+resume/resume-public.html
+tools/GPL-3.0.txt
