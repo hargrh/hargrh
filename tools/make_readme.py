@@ -44,12 +44,19 @@ def pic(name, alt, attrs):
             f'<img src="assets/{name}-light.svg" alt="{alt}" {attrs}></picture>')
 
 
+def pic_banner(alt):
+    return ('<picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/banner-narrow-dark.svg">'
+            '<source media="(max-width: 600px)" srcset="assets/banner-narrow-light.svg">'
+            '<source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">'
+            f'<img src="assets/banner-light.svg" alt="{alt}" width="100%"></picture>')
+
+
 def link(href, inner):
     return f'<a href="{href}">{inner}</a>'
 
 
 parts = []
-parts.append("<p>" + pic("banner", "Harry Hargreaves. Curious, capable, driven. RPI class of 2027, seeking full-time roles from May 2027.", 'width="100%"') + "</p>")
+parts.append("<p>" + pic_banner("Harry Hargreaves. Curious, capable, driven. RPI class of 2027, seeking full-time roles from May 2027.") + "</p>")
 parts.append('<p align="center">\n' + "\n".join([
     link(f"mailto:{EMAIL}", pic("btn-email", "Email Harry", 'height="46"')),
     link(LINKEDIN, pic("btn-linkedin", "Harry on LinkedIn", 'height="46"')),
@@ -84,8 +91,9 @@ with open(os.path.join(ROOT, "README.md"), "w", encoding="utf-8", newline="\n") 
     f.write(readme)
 
 # ---- local preview: same HTML, with a light/dark switch in place of the viewer's system setting
+body = re.sub(r'<source media="\(max-width: 600px\)[^>]*>', "", readme)   # preview only: no phone banner
 body = re.sub(r'<picture><source media="\(prefers-color-scheme: dark\)" srcset="assets/([^"]+)-dark\.svg"><img src="[^"]+"',
-              r'<picture><img class="sw" data-n="\1" src="../assets/\1-light.svg"', readme)
+              r'<picture><img class="sw" data-n="\1" src="../assets/\1-light.svg"', body)
 body = re.sub(r'href="https://github.com/%s/([^"]+)"' % USER, r'href="project-\1.html"', body)   # preview only: cards open the local project previews
 body = body.replace(f'href="{RESUME}"', f'href="../{RESUME}"')
 LANG = {"Jupyter Notebook": "#DA5B0B", "TypeScript": "#3178c6", "R": "#198CE7", "JavaScript": "#f1e05a"}

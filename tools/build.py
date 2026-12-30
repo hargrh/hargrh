@@ -180,6 +180,49 @@ def banner(mode, t):
     return svg(f"banner-{mode}.svg", W, H, b, f"Harry Hargreaves. Curious, capable, driven. {STATUS}.")
 
 
+def wrap(face, s, size, maxw, ls=0.0):
+    out, cur = [], ""
+    for w in s.split():
+        trial = (cur + " " + w).strip()
+        if cur and face.width(trial, size, ls) > maxw:
+            out.append(cur)
+            cur = w
+        else:
+            cur = trial
+    if cur:
+        out.append(cur)
+    return out
+
+
+def fit(face, s, size, maxw, ls=0.0):
+    while face.width(s, size, ls) > maxw:
+        size -= 0.5
+    return size
+
+
+def banner_narrow(mode, t):
+    """The same banner in a phone shape: GitHub scales images down, so the wide one is unreadable there."""
+    W, H, x = 400, 222, 26
+    ink = t["ink"]
+    b = sheet(t, W, H, "gn" + mode)
+    b += txt(MED, "SHEET 01 · ABOUT", x, 44, 11.5, ink, ls=1.6, op=".8")
+    b += txt(SEMI, NAME, x, 90, fit(SEMI, NAME, 32, W - 2 * x, 1.0), ink, ls=1.0)
+    b += txt(MED, WORDS, x, 124, fit(MED, WORDS, 17, W - 2 * x, 2.4), t["accent"], ls=2.4)
+    b += f'<path d="M{x} 144H{W - x}" stroke="{ink}" stroke-opacity=".35" stroke-dasharray="3 5"/>'
+    first, second = STATUS.split(" · ")
+    second = second[0].upper() + second[1:]
+    size = min(fit(REG, first, 15, W - 2 * x), fit(REG, second, 15, W - 2 * x))
+    b += txt(REG, first, x, 172, size, ink, op=".92")
+    b += txt(REG, second, x, 195, size, ink, op=".92")
+    cx, cy, r = W - 50, 38, 16
+    b += (f'<g fill="none" stroke="{ink}" stroke-width="1.2"><circle cx="{cx}" cy="{cy}" r="{r}"/>'
+          f'<ellipse cx="{cx}" cy="{cy}" rx="{r}" ry="5.5"/>'
+          f'<path d="M{cx} {cy-r-5}V{cy+r+5}M{cx-r-6} {cy}H{cx+r+6}" stroke-dasharray="3 4"/>'
+          f'<path d="M{cx} {cy}L{cx+12} {cy-11}" stroke="{t["accent"]}" stroke-width="1.8"/></g>'
+          f'<circle cx="{cx+12}" cy="{cy-11}" r="2.6" fill="{t["accent"]}"/>')
+    return svg(f"banner-narrow-{mode}.svg", W, H, b, f"Harry Hargreaves. Curious, capable, driven. {STATUS}.")
+
+
 def button(mode, t, label):
     W, H = 132, 38
     ink = t["page_ink"]
@@ -288,6 +331,7 @@ def timeline(mode, t):
 made = []
 for mode, t in THEMES.items():
     made.append(banner(mode, t))
+    made.append(banner_narrow(mode, t))
     for label in ("email", "linkedin", "resume"):
         made.append(button(mode, t, label))
     made.append(heading(mode, t, "projects", "SHEET 02 · PROJECTS", "select a card to open the project"))

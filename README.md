@@ -1,4 +1,4 @@
-<p><picture><source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg"><img src="assets/banner-light.svg" alt="Harry Hargreaves. Curious, capable, driven. RPI class of 2027, seeking full-time roles from May 2027." width="100%"></picture></p>
+<p><picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/banner-narrow-dark.svg"><source media="(max-width: 600px)" srcset="assets/banner-narrow-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg"><img src="assets/banner-light.svg" alt="Harry Hargreaves. Curious, capable, driven. RPI class of 2027, seeking full-time roles from May 2027." width="100%"></picture></p>
 
 <p align="center">
 <a href="mailto:harryhargreavesresearch@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-email-dark.svg"><img src="assets/btn-email-light.svg" alt="Email Harry" height="46"></picture></a>
