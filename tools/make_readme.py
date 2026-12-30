@@ -45,9 +45,9 @@ def pic(name, alt, attrs):
 
 
 def pic_n(name, alt):
-    """A full-width image that has a phone-shaped twin (name-narrow-*.svg) for screens up to 600px."""
-    return (f'<picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/{name}-narrow-dark.svg">'
-            f'<source media="(max-width: 600px)" srcset="assets/{name}-narrow-light.svg">'
+    """A full-width image that has a phone-shaped twin (name-narrow-*.svg) for narrow README columns (phones, and tablets where GitHub adds a sidebar)."""
+    return (f'<picture><source media="(prefers-color-scheme: dark) and (max-width: 640px), (prefers-color-scheme: dark) and (min-width: 768px) and (max-width: 940px)" srcset="assets/{name}-narrow-dark.svg">'
+            f'<source media="(max-width: 640px), (min-width: 768px) and (max-width: 940px)" srcset="assets/{name}-narrow-light.svg">'
             f'<source media="(prefers-color-scheme: dark)" srcset="assets/{name}-dark.svg">'
             f'<img src="assets/{name}-light.svg" alt="{alt}" width="100%"></picture>')
 
@@ -83,7 +83,7 @@ lines = [f"**{B.NAME.title()}** · {B.WORDS.title()}", "", B.STATUS[0].upper() +
          f"Learning now: {B.LEARNING_NOW}. Looking for: {B.LOOKING_FOR[0].lower() + B.LOOKING_FOR[1:]}.", "",
          f"Contact: [{EMAIL}](mailto:{EMAIL}) · [LinkedIn]({LINKEDIN}) · [Resume (PDF)]({RESUME})", "", "**Projects**", ""]
 for p_ in B.PROJECTS:
-    lines.append(f'- [{p_["title"]}](https://github.com/{USER}/{REPO[p_["slug"]]}) ({p_["field"].lower()}): '
+    lines.append(f'- [{p_["title"]}](https://github.com/{USER}/{REPO[p_["slug"]]}) ({p_["field"].lower().replace("ux ", "UX ")}): '
                  f'{p_["built"]}. Tools: {p_["tools"].replace(" · ", ", ")}.')
 lines += ["", "**Timeline**", ""] + [f"- {a}: {c}" for a, c in B.TIMELINE]
 parts.append("<details>\n<summary>Text version of this page</summary>\n<br>\n\n" + "\n".join(lines) + "\n\n</details>")
@@ -92,7 +92,7 @@ with open(os.path.join(ROOT, "README.md"), "w", encoding="utf-8", newline="\n") 
     f.write(readme)
 
 # ---- local preview: same HTML, with a light/dark switch in place of the viewer's system setting
-body = re.sub(r'<source media="\(max-width: 600px\)[^>]*>', "", readme)   # preview only: no phone banner
+body = re.sub(r'<source media="[^"]*max-width[^"]*"[^>]*>', "", readme)   # preview only: no phone banner
 body = re.sub(r'<picture><source media="\(prefers-color-scheme: dark\)" srcset="assets/([^"]+)-dark\.svg"><img src="[^"]+"',
               r'<picture><img class="sw" data-n="\1" src="../assets/\1-light.svg"', body)
 body = re.sub(r'href="https://github.com/%s/([^"]+)"' % USER, r'href="project-\1.html"', body)   # preview only: cards open the local project previews
