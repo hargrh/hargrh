@@ -282,7 +282,7 @@ def timeline(mode, t):
             b += f'<circle cx="{x}" cy="70" r="2.5" fill="{t["accent"]}"/>'
         b += txt(BOLD, a, x, 46, 16, t["accent"] if last else ink, anchor="middle")
         b += txt(REG, c, x, 100, 11.5, ink, anchor="middle", op=".85")
-    return svg(f"timeline-{mode}.svg", W, H, b, "Timeline: " + "; ".join(f"{a}, {c}" for a, c in TIMELINE))
+    return svg(f"path-{mode}.svg", W, H, b, "Timeline: " + "; ".join(f"{a}, {c}" for a, c in TIMELINE))
 
 
 made = []

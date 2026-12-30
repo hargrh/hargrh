@@ -66,7 +66,7 @@ parts.append("<p>\n" + pic("learning", "Learning now: IBM Qiskit developer certi
 parts.append("<details>\n<summary>More projects and more about me</summary>\n<br>\n\n"
              + "<p>" + pic("head-more", "More projects", 'width="100%"') + "</p>\n"
              + "<p>\n" + "\n".join(more) + "\n</p>\n\n"
-             + pic("timeline", "Timeline: RPI, B.S. Information Technology and Web Science, class of 2027. Quantum research at RPI, 2025. HackRPI, 1st place Sustainability. Regeneron co-op, January to August 2026. Next: full-time, May 2027.", 'width="100%"')
+             + pic("path", "Timeline: RPI, B.S. Information Technology and Web Science, class of 2027. Quantum research at RPI, 2025. HackRPI, 1st place Sustainability. Regeneron co-op, January to August 2026. Next: full-time, May 2027.", 'width="100%"')
              + "\n\n</details>")
 
 # ---- the same content as real text, for screen readers, search engines and AI tools that cannot read images

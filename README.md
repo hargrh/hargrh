@@ -35,7 +35,7 @@
 <a href="https://github.com/hargrh/fresh-n-clean"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-fresh-dark.svg"><img src="assets/card-fresh-light.svg" alt="Fresh 'n Clean. A laundry pickup and delivery web app, team of six." width="418"></picture></a>
 </p>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/timeline-dark.svg"><img src="assets/timeline-light.svg" alt="Timeline: RPI, B.S. Information Technology and Web Science, class of 2027. Quantum research at RPI, 2025. HackRPI, 1st place Sustainability. Regeneron co-op, January to August 2026. Next: full-time, May 2027." width="100%"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/path-dark.svg"><img src="assets/path-light.svg" alt="Timeline: RPI, B.S. Information Technology and Web Science, class of 2027. Quantum research at RPI, 2025. HackRPI, 1st place Sustainability. Regeneron co-op, January to August 2026. Next: full-time, May 2027." width="100%"></picture>
 
 </details>
 
