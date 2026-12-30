@@ -341,6 +341,64 @@ def strip(mode, t, slug, label, text, pulse, size=14):
     return svg(f"{slug}-{mode}.svg", W + 12, H + 12, f'<g transform="translate(6 6)">{b}</g>', f"{label.title()}: {text}")
 
 
+NW = 320    # drawn width of the phone-shaped cards
+
+
+def wrap_tools(s, size, maxw):
+    """Wrap a 'a · b · c' tools line without splitting an item."""
+    out, cur = [], ""
+    for item in s.split(" · "):
+        trial = f"{cur} · {item}" if cur else item
+        if cur and MED.width(trial, size, .3) > maxw:
+            out.append(cur)
+            cur = item
+        else:
+            cur = trial
+    out.append(cur)
+    return out
+
+
+def card_narrow(mode, t, i, p):
+    """A project card drawn for a phone: larger type on a narrower sheet, text wrapped to fit."""
+    W, x, ink = NW, 24, t["ink"]
+    inner = W - 2 * x
+    body = ""
+    if p["main"]:
+        body += (f'<g transform="translate({x} 62) scale(.82)" fill="none" stroke="{ink}" stroke-width="1.9" stroke-linecap="round" '
+                 f'stroke-linejoin="round">' + ICONS[p["icon"]].replace("INK", ink) + "</g>")
+        y = 158
+        body += txt(BOLD, p["title"], x, y, fit(BOLD, p["title"], 22, inner), ink)
+    else:
+        y = 80
+        body += txt(BOLD, p["title"], x, y, fit(BOLD, p["title"], 20, inner), ink)
+    y += 24
+    for line in wrap(REG, p["built"], 13.5, inner):
+        body += txt(REG, line, x, y, 13.5, ink)
+        y += 18.5
+    y += 8
+    for line in wrap_tools(p["tools"], 12, inner):
+        body += txt(MED, line, x, y, 12, t["accent"], ls=.3)
+        y += 17
+    H = round(y + 6)
+    b = frame(t, W, H, i, p["field"], f"n{i}{mode}") + body
+    alt = f'{p["title"]}. {p["built"]}. Tools: {p["tools"]}.'
+    return svg(f'card-{p["slug"]}-narrow-{mode}.svg', W + 12, H + 12, f'<g transform="translate(6 6)">{b}</g>', alt)
+
+
+def strip_narrow(mode, t, slug, label, text, pulse):
+    W, H = NW, 72
+    ink = t["ink"]
+    b = sheet(t, W, H, slug + "n" + mode, rx=10)
+    b += f'<rect x="8" y="8" width="{W-16}" height="{H-16}" rx="3" fill="none" stroke="{ink}" stroke-opacity=".7" stroke-dasharray="4 5"/>'
+    dot = f'<circle cx="28" cy="27" r="4.5" fill="{t["accent"]}">'
+    if pulse:
+        dot += '<animate attributeName="opacity" values="1;.25;1" dur="1.8s" repeatCount="indefinite"/>'
+    b += dot + "</circle>"
+    b += txt(MED, label, 42, 31, 12, t["accent"], ls=1.8)
+    b += txt(REG, text, 42, 53, fit(REG, text, 14.5, W - 42 - 18), ink)
+    return svg(f"{slug}-narrow-{mode}.svg", W + 12, H + 12, f'<g transform="translate(6 6)">{b}</g>', f"{label.title()}: {text}")
+
+
 def timeline(mode, t):
     W, H = 900, 136
     ink = t["ink"]
@@ -373,6 +431,10 @@ for mode, t in THEMES.items():
         made.append(card(mode, t, i, p) if p["main"] else small(mode, t, i, p))
     made.append(strip(mode, t, "learning", "LEARNING NOW", LEARNING_NOW, True))
     made.append(strip(mode, t, "looking", "LOOKING FOR", LOOKING_FOR, False))
+    for i, p in enumerate(PROJECTS, 1):
+        made.append(card_narrow(mode, t, i, p))
+    made.append(strip_narrow(mode, t, "learning", "LEARNING NOW", LEARNING_NOW, True))
+    made.append(strip_narrow(mode, t, "looking", "LOOKING FOR", LOOKING_FOR, False))
     made.append(timeline(mode, t))
 
 total = sum(os.path.getsize(os.path.join(OUT, n)) for n in made)

@@ -52,6 +52,14 @@ def pic_n(name, alt):
             f'<img src="assets/{name}-light.svg" alt="{alt}" width="100%"></picture>')
 
 
+def pic_c(name, alt):
+    """A card or strip: 418px wide, with a phone-shaped twin for windows up to 480px (README column under 400px)."""
+    return (f'<picture><source media="(max-width: 480px) and (prefers-color-scheme: dark)" srcset="assets/{name}-narrow-dark.svg">'
+            f'<source media="(max-width: 480px)" srcset="assets/{name}-narrow-light.svg">'
+            f'<source media="(prefers-color-scheme: dark)" srcset="assets/{name}-dark.svg">'
+            f'<img src="assets/{name}-light.svg" alt="{alt}" width="418"></picture>')
+
+
 def link(href, inner):
     return f'<a href="{href}">{inner}</a>'
 
@@ -64,13 +72,13 @@ parts.append('<p align="center">\n' + "\n".join([
     link(RESUME, pic("btn-resume", "Harry's resume (PDF)", 'height="46"')),
 ]) + "\n</p>")
 parts.append("<p>" + pic_n("head-projects", "Projects") + "</p>")
-rows = [link(f"https://github.com/{USER}/{repo}", pic(f"card-{slug}", alt, 'width="418"'))
+rows = [link(f"https://github.com/{USER}/{repo}", pic_c(f"card-{slug}", alt))
         for slug, repo, alt, _, _, main in PROJECTS if main]
-more = [link(f"https://github.com/{USER}/{repo}", pic(f"card-{slug}", alt, 'width="418"'))
+more = [link(f"https://github.com/{USER}/{repo}", pic_c(f"card-{slug}", alt))
         for slug, repo, alt, _, _, main in PROJECTS if not main]
 parts.append("<p>\n" + "\n".join(rows) + "\n</p>")
-parts.append("<p>\n" + pic("learning", "Learning now: IBM Qiskit developer certification", 'width="418"') + "\n"
-             + pic("looking", "Looking for: full-time roles from May 2027", 'width="418"') + "\n</p>")
+parts.append("<p>\n" + pic_c("learning", "Learning now: IBM Qiskit developer certification") + "\n"
+             + pic_c("looking", "Looking for: full-time roles from May 2027") + "\n</p>")
 parts.append("<details>\n<summary>More projects and more about me</summary>\n<br>\n\n"
              + "<p>" + pic_n("head-more", "More projects") + "</p>\n"
              + "<p>\n" + "\n".join(more) + "\n</p>\n\n"
