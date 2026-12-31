@@ -161,22 +161,22 @@ ICONS = {
 
 # ---------------------------------------------------------------- PIECES
 def banner(mode, t):
-    W, H = 900, 230
+    W, H = 900, 164
     ink = t["ink"]
     b = sheet(t, W, H, "g" + mode)
-    b += txt(MED, "SHEET 01 · ABOUT", 34, 52, 12, ink, ls=1.8, op=".8")
-    b += txt(SEMI, NAME, 34, 98, 35, ink, ls=1.2)
-    b += txt(MED, WORDS, 34, 138, 19, t["accent"], ls=3.4)
-    b += f'<path d="M34 160H536" stroke="{ink}" stroke-opacity=".35" stroke-dasharray="3 5"/>'
-    b += txt(REG, STATUS, 34, 190, 14.5, ink, op=".92")
-    cx, cy, r = 742, 104, 68
+    b += txt(MED, "SHEET 01 · ABOUT", 34, 36, 11, ink, ls=1.8, op=".8")
+    b += txt(SEMI, NAME, 34, 73, 32, ink, ls=1.2)
+    b += txt(MED, WORDS, 34, 102, 17.5, t["accent"], ls=3.4)
+    b += f'<path d="M34 117H536" stroke="{ink}" stroke-opacity=".35" stroke-dasharray="3 5"/>'
+    b += txt(REG, STATUS, 34, 142, 13.5, ink, op=".92")
+    cx, cy, r = 742, 64, 42
     b += (f'<g fill="none" stroke="{ink}" stroke-width="1.4"><circle cx="{cx}" cy="{cy}" r="{r}"/>'
-          f'<ellipse cx="{cx}" cy="{cy}" rx="{r}" ry="23"/>'
-          f'<path d="M{cx} {cy-r-16}V{cy+r+16}M{cx-r-20} {cy}H{cx+r+20}" stroke-dasharray="4 5"/>'
-          f'<path d="M{cx} {cy}L{cx+50} {cy-46}" stroke="{t["accent"]}" stroke-width="2"/>'
-          f'<path d="M{cx-80} 196H{cx+80}M{cx-80} 191V201M{cx+80} 191V201"/></g>'
-          f'<circle cx="{cx+50}" cy="{cy-46}" r="4.5" fill="{t["accent"]}"/>')
-    b += txt(REG, CAPTION, cx, 214, 11, ink, anchor="middle", op=".85")
+          f'<ellipse cx="{cx}" cy="{cy}" rx="{r}" ry="14"/>'
+          f'<path d="M{cx} {cy-r-10}V{cy+r+12}M{cx-r-18} {cy}H{cx+r+18}" stroke-dasharray="4 5"/>'
+          f'<path d="M{cx} {cy}L{cx+31} {cy-28}" stroke="{t["accent"]}" stroke-width="2"/>'
+          f'<path d="M{cx-80} 127H{cx+80}M{cx-80} 123V131M{cx+80} 123V131"/></g>'
+          f'<circle cx="{cx+31}" cy="{cy-28}" r="4" fill="{t["accent"]}"/>')
+    b += txt(REG, CAPTION, cx, 146, 10.5, ink, anchor="middle", op=".85")
     return svg(f"banner-{mode}.svg", W, H, b, f"Harry Hargreaves. Curious, capable, driven. {STATUS}.")
 
 
@@ -202,19 +202,19 @@ def fit(face, s, size, maxw, ls=0.0):
 
 def banner_narrow(mode, t):
     """The same banner in a phone shape: GitHub scales images down, so the wide one is unreadable there."""
-    W, H, x = 400, 222, 26
+    W, H, x = 400, 180, 26
     ink = t["ink"]
     b = sheet(t, W, H, "gn" + mode)
-    b += txt(MED, "SHEET 01 · ABOUT", x, 44, 11.5, ink, ls=1.6, op=".8")
-    b += txt(SEMI, NAME, x, 90, fit(SEMI, NAME, 32, W - 2 * x, 1.0), ink, ls=1.0)
-    b += txt(MED, WORDS, x, 124, fit(MED, WORDS, 17, W - 2 * x, 2.4), t["accent"], ls=2.4)
-    b += f'<path d="M{x} 144H{W - x}" stroke="{ink}" stroke-opacity=".35" stroke-dasharray="3 5"/>'
+    b += txt(MED, "SHEET 01 · ABOUT", x, 35, 11, ink, ls=1.6, op=".8")
+    b += txt(SEMI, NAME, x, 73, fit(SEMI, NAME, 29, W - 2 * x, 1.0), ink, ls=1.0)
+    b += txt(MED, WORDS, x, 101, fit(MED, WORDS, 16, W - 2 * x, 2.4), t["accent"], ls=2.4)
+    b += f'<path d="M{x} 115H{W - x}" stroke="{ink}" stroke-opacity=".35" stroke-dasharray="3 5"/>'
     first, second = STATUS.split(" · ")
     second = second[0].upper() + second[1:]
-    size = min(fit(REG, first, 15, W - 2 * x), fit(REG, second, 15, W - 2 * x))
-    b += txt(REG, first, x, 172, size, ink, op=".92")
-    b += txt(REG, second, x, 195, size, ink, op=".92")
-    cx, cy, r = W - 50, 38, 16
+    size = min(fit(REG, first, 14, W - 2 * x), fit(REG, second, 14, W - 2 * x))
+    b += txt(REG, first, x, 138, size, ink, op=".92")
+    b += txt(REG, second, x, 158, size, ink, op=".92")
+    cx, cy, r = W - 48, 32, 14
     b += (f'<g fill="none" stroke="{ink}" stroke-width="1.2"><circle cx="{cx}" cy="{cy}" r="{r}"/>'
           f'<ellipse cx="{cx}" cy="{cy}" rx="{r}" ry="5.5"/>'
           f'<path d="M{cx} {cy-r-5}V{cy+r+5}M{cx-r-6} {cy}H{cx+r+6}" stroke-dasharray="3 4"/>'
